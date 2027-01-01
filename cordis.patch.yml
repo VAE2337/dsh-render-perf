@@ -1,0 +1,12 @@
+# dsh-render-perf 的 DSH Desktop 桌面端 bundle 装配层（DSH 0.4.0-rc.2，版本 0.4.0-rc.2-rev.11，补丁修订 11）。
+# 插入一条插件行；host 端在 apply 时注册 /plugins/ 精确路由并注入公式渲染缓存 + 整消息 settle 缓存 + 引用文本选区优化。
+- insert:
+    - id: render-perf
+      name: '@dsh-external/dsh-render-perf'
+      config:
+        enabled: true
+        mode: element
+        cacheSettled: true
+        useL2: true
+        optimizeSelection: true
+        verbose: false

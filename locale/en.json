@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Desktop render performance",
+    "description": "DSH Desktop rendering performance plugin: speeds up formula-heavy long sessions by injecting a KaTeX render-result cache and a whole-message settle cache (switching back skips markdown parsing and block rendering), optimizing quote-text selection (narrowed candidate scan / click-time reuse), and skipping off-screen turns in the desktop client plugin bundle. Diagnostics live on the component configuration page."
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "name": "@dsh-external/dsh-render-perf",
+  "version": "0.4.0-rc.2-rev.11",
+  "private": true,
+  "description": "DSH Desktop 桌面端渲染性能插件（0.4.0-rc.2）：/plugins/ 组合 bundle 注入公式缓存 + L2 持久化(压缩/双哈希) + 整消息 settle 缓存 + 流式预热 + 引用文本选区优化（A 候选扫描收窄 / B 点击复用）+ 视口跳过 + 诊断面板 + 帧率采样",
+  "type": "module",
+  "main": "./lib/index.js",
+  "types": "./lib/types/index.d.ts",
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json"
+  ],
+  "author": "VAE2337",
+  "license": "MIT",
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VAE2337/dsh-render-perf.git"
+  },
+  "homepage": "https://github.com/VAE2337/dsh-render-perf#readme",
+  "bugs": {
+    "url": "https://github.com/VAE2337/dsh-render-perf/issues"
+  },
+  "keywords": [
+    "dsh",
+    "desktop",
+    "deepseek",
+    "deepseek-harness",
+    "cordis",
+    "performance",
+    "katex",
+    "formula",
+    "render",
+    "enhancement-plugin"
+  ],
+  "peerDependencies": {
+    "cordis": ">=4.0.0-rc <5",
+    "@deepseek-ai/schemastery": "^3.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "typescript": "^5.9.0",
+    "tsdown": "^0.22.14"
+  },
+  "scripts": {
+    "build": "npm run build:host && npm run build:client",
+    "build:host": "tsc -p tsconfig.json",
+    "build:client": "tsdown",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "verify": "node scripts/verify-patch.mjs",
+    "test": "node scripts/unit-test.mjs && node scripts/verify-patch.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ],
+      "platform": "web"
+    }
+  }
+}

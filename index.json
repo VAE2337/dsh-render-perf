@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "title": {
+    "en": "VAE2337 DSH Desktop plugins",
+    "zh": "VAE2337 DSH 桌面端插件"
+  },
+  "description": {
+    "en": "DSH Desktop plugins maintained by VAE2337 for DeepSeek Harness Desktop.",
+    "zh": "VAE2337 维护的 DeepSeek Harness 桌面端插件。"
+  },
+  "plugins": [
+    {
+      "name": "@dsh-external/dsh-render-perf",
+      "title": {
+        "en": "Desktop Render Performance",
+        "zh": "桌面端渲染性能"
+      },
+      "description": {
+        "en": "DSH Desktop plugin that caches KaTeX formula and settled-message rendering, narrows quote-text selection scans and reuses selection text, and fixes KaTeX bottom clipping in long sessions.",
+        "zh": "DSH Desktop 桌面端插件：为长会话缓存 KaTeX 公式与整消息渲染，收窄引用文本选区扫描并复用选区文本，同时修复公式底部被裁剪的问题。"
+      },
+      "author": "VAE2337",
+      "homepage": "https://github.com/VAE2337/dsh-render-perf#readme",
+      "repository": {
+        "url": "https://github.com/VAE2337/dsh-render-perf"
+      },
+      "versions": [
+        {
+          "version": "0.4.0-rc.2-rev.11",
+          "publishTimestamp": 1798811207,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/VAE2337/dsh-render-perf",
+            "commit": "e5976e2a536371a9b91547d81738767af1b15e76"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        }
+      ]
+    }
+  ]
+}
+
